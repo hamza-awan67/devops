@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: troubleshooting-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: troubleshooting-demo
+  template:
+    metadata:
+      labels:
+        app: troubleshooting-demo
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80

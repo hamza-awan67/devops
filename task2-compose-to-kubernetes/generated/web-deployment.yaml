@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f ../docker-compose.yaml
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: web
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      io.kompose.service: web
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f ../docker-compose.yaml
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: web
+    spec:
+      containers:
+        - image: hamza1975/getting-started:latest
+          name: web
+          ports:
+            - containerPort: 3000
+              protocol: TCP
+      restartPolicy: Always
