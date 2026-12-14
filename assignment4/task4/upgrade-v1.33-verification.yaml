@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: upgrade-v133-verification
+  namespace: default
+data:
+  previous_version: "v1.32.13"
+  target_version: "v1.33.13"
+  upgrade_command: "sudo kubeadm upgrade apply v1.33.13"
+  preserved_workloads: "guestbook, nginx-ingress, prometheus, metrics-server, grafana, flannel, coredns"
