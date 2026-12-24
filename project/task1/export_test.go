@@ -1,0 +1,1 @@
+package goatcounter_test
